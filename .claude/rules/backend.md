@@ -226,11 +226,11 @@ without a database.
 
 - **Fixed base:** every variation is measured against the contract's *Data Base*,
   never against the previous month.
-- **One-month offset:** ANP month is `m − 1`, IGP-DI month is `m`; base months are
-  `Data Base − 1` and `Data Base` respectively.
+- **Same month:** ANP and IGP-DI are both read in the month itself — `m` for the
+  measurement, `Data Base` for the base (the ANP price is the week containing day 15).
 
 ```
-ΔP_cap(m)  = P(m−1) / P(base_anp) − 1
+ΔP_cap(m)  = P(m) / P(Data Base) − 1
 ΔP_emul(m) = 0,75 · ΔP_cap(m) + 0,25 · (IGP(m) / IGP(Data Base) − 1)
 ```
 

@@ -33,8 +33,8 @@ já foi extraído, sem reprocessar PDFs.
 **ΔP automático.** A variação do preço do produtor (art. 16) é calculada pela
 aplicação a partir dos preços semanais da ANP e do IGP-DI, sempre contra a *Data
 Base* do contrato. Cada família (CAP e EMULSÕES) tem a sua região da ANP,
-cadastrada no contrato. O preço do mês é o da semana que contém o dia 15 do mês
-anterior. Quando a região não tem preço no mês (sem semana, preço vazio ou zero),
+cadastrada no contrato. O preço do mês é o da semana que contém o dia 15 do próprio mês
+(da medição e da Data Base). Quando a região não tem preço no mês (sem semana, preço vazio ou zero),
 usa-se o preço do Brasil, com um aviso na tela e uma nota na planilha; se nem o
 Brasil tem preço, ou falta um índice, o cálculo é **recusado** com a lista do que
 falta — nunca vira zero.

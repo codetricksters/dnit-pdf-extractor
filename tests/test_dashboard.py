@@ -121,15 +121,15 @@ async def test_tabela_por_produto_com_delta_p_do_banco():
         [
             {
                 "produto": ANP_PRODUTO_CAP,
-                "vigencia_inicio": date(2021, 12, 12),
-                "vigencia_fim": date(2021, 12, 18),
+                "vigencia_inicio": date(2022, 1, 10),
+                "vigencia_fim": date(2022, 1, 16),
                 "regiao": "Nordeste",
                 "preco": Decimal("3.0000"),
             },
             {
                 "produto": ANP_PRODUTO_CAP,
-                "vigencia_inicio": date(2023, 1, 9),
-                "vigencia_fim": date(2023, 1, 15),
+                "vigencia_inicio": date(2023, 2, 13),
+                "vigencia_fim": date(2023, 2, 19),
                 "regiao": "Nordeste",
                 "preco": Decimal("2.7000"),
             },
@@ -197,15 +197,15 @@ async def test_rota_da_planilha_entrega_o_arquivo(client):
         [
             {
                 "produto": ANP_PRODUTO_CAP,
-                "vigencia_inicio": date(2021, 12, 12),
-                "vigencia_fim": date(2021, 12, 18),
+                "vigencia_inicio": date(2022, 1, 10),
+                "vigencia_fim": date(2022, 1, 16),
                 "regiao": "Nordeste",
                 "preco": Decimal("3.0000"),
             },
             {
                 "produto": ANP_PRODUTO_CAP,
-                "vigencia_inicio": date(2023, 1, 9),
-                "vigencia_fim": date(2023, 1, 15),
+                "vigencia_inicio": date(2023, 2, 13),
+                "vigencia_fim": date(2023, 2, 19),
                 "regiao": "Nordeste",
                 "preco": Decimal("2.7000"),
             },

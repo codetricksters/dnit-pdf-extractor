@@ -351,9 +351,9 @@ async def test_indice_faltante_e_relatado_uma_vez_por_motivo():
         ],
     )
     # O preço ANP do mês corrente de cada medição está disponível; só a base
-    # (dez/2021) falta.
+    # (jan/2022) falta.
     indices_repo.gravar_precos_anp(
-        [semana(date(2023, mes, 9), "4.0", regiao="Nordeste") for mes in range(1, 7)]
+        [semana(date(2023, mes, 13), "4.0", regiao="Nordeste") for mes in range(2, 8)]
     )
     contrato = contratos_repo.buscar("15 00716/2022")
     itens = medicoes_repo.itens_para_export(contrato_id)
@@ -363,7 +363,7 @@ async def test_indice_faltante_e_relatado_uma_vez_por_motivo():
     assert len(itens) > len(faltando)
     assert len(faltando) == len(set(faltando))
     assert len(faltando) == 1
-    assert "12/2021" in faltando[0]
+    assert "01/2022" in faltando[0]
 
 
 async def test_todos_os_indices_ausentes_aparecem_em_faltando():
@@ -399,10 +399,10 @@ async def test_todos_os_indices_ausentes_aparecem_em_faltando():
     _, faltando = reequilibrio_export.calcular_deltas(contrato, itens)
 
     assert len(faltando) == 3
-    assert any("12/2021" in f and "data base" in f for f in faltando)  # ANP base
-    assert any("02/2023" in f and "mês da medição" in f for f in faltando)  # ANP m-1
+    assert any("01/2022" in f and "ANP" in f and "data base" in f for f in faltando)  # ANP base
+    assert any("03/2023" in f and "ANP" in f and "mês da medição" in f for f in faltando)  # ANP do mês
     assert any("01/2022" in f and "data base" in f for f in faltando)  # IGP-DI base
-    assert not any("03/2023" in f for f in faltando)  # esse já foi importado
+    assert not any("03/2023" in f and "IGP" in f for f in faltando)  # esse já foi importado
 
 
 async def test_override_duas_regioes_invalidas_lista_ambas():
@@ -427,11 +427,11 @@ async def test_exportar_sem_codigos_associados(template):
 
 
 def _indices_para_fevereiro():
-    """Base dez/2021 e jan/2023 (ANP do mês de fev/2023) em Nordeste e Sul."""
-    for regiao, base, janeiro in (("Nordeste", "4.02073", "3.28568"), ("Sul", "4.29019", "3.45")):
+    """Base jan/2022 e fev/2023 (ANP do próprio mês) em Nordeste e Sul."""
+    for regiao, base, fevereiro in (("Nordeste", "4.02073", "3.28568"), ("Sul", "4.29019", "3.45")):
         indices_repo.gravar_precos_anp(
-            [semana(date(2021, 12, 13), base, regiao=regiao),
-             semana(date(2023, 1, 9), janeiro, regiao=regiao)]
+            [semana(date(2022, 1, 10), base, regiao=regiao),
+             semana(date(2023, 2, 13), fevereiro, regiao=regiao)]
         )
     indices_repo.gravar_indices_mensais(
         [mes_igp(date(2022, 1, 1), "1110.398"), mes_igp(date(2023, 2, 1), "1144.271")]
@@ -545,8 +545,8 @@ async def test_regiao_do_item_prevalece_sobre_cadastro_e_simulacao():
 async def test_regiao_manual_sem_indice_aparece_em_faltando():
     await _contrato_com_medicoes()
     _indices_para_fevereiro()
-    indices_repo.gravar_precos_anp([semana(date(2023, 1, 9), "3.1", regiao="Norte")])
-    contrato = _fixar_regiao("Norte")  # Norte não tem a semana-base de dez/2021
+    indices_repo.gravar_precos_anp([semana(date(2023, 2, 13), "3.1", regiao="Norte")])
+    contrato = _fixar_regiao("Norte")  # Norte não tem a semana-base de jan/2022
     with pytest.raises(ExportacaoImpossivel) as erro:
         reequilibrio_export.calcular(contrato)
     assert any("Norte" in f for f in erro.value.faltando)

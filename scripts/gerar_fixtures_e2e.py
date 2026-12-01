@@ -9,7 +9,10 @@ versionadas em ``tests/fixtures/``. O seed e a aplicação nunca a leem.
 * ``igp_di.xlsx``: o IGP-DI de jan/2022 (a base, célula I6 do oráculo) e os meses
   da aba ``IGP - DI``, no formato do template de importação;
 * ``delta_p_referencia.csv``: ``mes, delta_cap, delta_emul`` do oráculo,
-  calculados pelo Excel, de forma independente da aplicação;
+  calculados pelo Excel, de forma independente da aplicação. ATENÇÃO: a planilha
+  de referência segue a regra antiga (ANP do mês anterior); o CSV versionado foi
+  recalculado pela regra nova (ANP do próprio mês). Regerá-lo daqui o desfaz até
+  a planilha ser atualizada;
 * ``contrato_ficticio.json``: itens reais de jan a dez/2023 extraídos de outro
   contrato, sob um cabeçalho fictício com a Data Base do oráculo.
 """

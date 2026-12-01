@@ -2,7 +2,11 @@
 
 O oráculo é a aba ``CÁLCULO DA VARIAÇÃO DE PREÇOS`` da planilha de referência
 (contrato 716-22, Data Base jan/2022, Nordeste), calculada pelo Excel sem
-nenhum código desta aplicação. Se o ΔP divergir, é divergência de regra a levar
+nenhum código desta aplicação. Com a mudança da fórmula (ANP do próprio mês, em
+vez do anterior), ``delta_p_referencia.csv`` foi recalculado pela regra nova por
+um script independente (xlrd/openpyxl lendo ``anp_semanal.xls`` e ``igp_di.xlsx``,
+sem importar ``app``); a planilha de referência ainda está na regra antiga.
+Se o ΔP divergir, é divergência de regra a levar
 ao usuário: o oráculo não é ajustado para o teste passar.
 """
 

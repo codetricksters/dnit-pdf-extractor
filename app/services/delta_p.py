@@ -12,19 +12,20 @@ derived from the contract's *Data Base* — never against the previous month of
 the series. The denominator is identical on every line (the absolute ``$C$6``
 of the spreadsheet).
 
-**One-month offset.** The IGP-DI always sits one month ahead of the ANP price,
-in the base as well as in each measurement:
+**Same month.** Since the change in the formula, ANP and IGP-DI are read in the
+very same month, in the base as well as in each measurement (the ANP price is
+that of the week containing day 15 of the month):
 
 =================  ====================  ==================
 \\                  ANP month             IGP-DI month
 =================  ====================  ==================
-Base (fixed)       Data Base − 1 month   Data Base
-Measurement ``m``  ``m`` − 1 month       ``m``
+Base (fixed)       Data Base             Data Base
+Measurement ``m``  ``m``                 ``m``
 =================  ====================  ==================
 
 So, for a measurement in month ``m``::
 
-    ΔP_cap(m)  = P(m−1) / P(base_anp) − 1
+    ΔP_cap(m)  = P(m) / P(Data Base) − 1
     ΔP_emul(m) = 0,75 · ΔP_cap(m) + 0,25 · (IGP(m) / IGP(Data Base) − 1)
 
 The ANP publishes no price for emulsions — none of the products in its series
@@ -123,8 +124,8 @@ def _requisitos(familia: str, mes_medicao: date, data_base: date):
     (base e mês da medição); o IGP-DI só entra na fórmula das emulsões.
     """
     precos = [
-        (soma_meses(data_base, -1), "data base"),
-        (soma_meses(mes_medicao, -1), "mês da medição"),
+        (data_base, "data base"),
+        (mes_medicao, "mês da medição"),
     ]
     indices = (
         [(data_base, "data base"), (mes_medicao, "mês da medição")]
@@ -164,8 +165,8 @@ def faltantes(
 def delta_p_cap(
     *, mes_medicao: date, data_base: date, regiao: str, fonte: FonteIndices
 ) -> Decimal:
-    base = _preco(fonte, regiao, soma_meses(data_base, -1), "data base")
-    atual = _preco(fonte, regiao, soma_meses(mes_medicao, -1), "mês da medição")
+    base = _preco(fonte, regiao, data_base, "data base")
+    atual = _preco(fonte, regiao, mes_medicao, "mês da medição")
     return atual / base - 1
 
 

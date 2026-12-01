@@ -19,7 +19,7 @@ HEADER = {
     "Número do Processo": "50615.000404/2022-67",
 }
 BASE = {"Nordeste": "4.02073", "Sul": "4.29019"}
-JANEIRO = {"Nordeste": "3.28568", "Sul": "3.45"}
+FEVEREIRO = {"Nordeste": "3.28568", "Sul": "3.45"}
 
 
 def _contrato(*, com_indices=True) -> int:
@@ -31,14 +31,14 @@ def _contrato(*, com_indices=True) -> int:
           "Período Líquido": "01/02/2023 - 28/02/2023", "Source_File": "1ª MP.pdf"}],
     )
     indices_repo.gravar_precos_anp(
-        [semana(date(2023, 1, 9), JANEIRO["Nordeste"])]
+        [semana(date(2023, 2, 13), FEVEREIRO["Nordeste"])]
     )
     contratos_repo.atualizar(contrato_id, {}, {"CAP": "Nordeste", "EMULSOES": "Nordeste"})
     if com_indices:
         for regiao in BASE:
             if regiao != "Nordeste":
-                indices_repo.gravar_precos_anp([semana(date(2023, 1, 9), JANEIRO[regiao], regiao=regiao)])
-            indices_repo.gravar_precos_anp([semana(date(2021, 12, 13), BASE[regiao], regiao=regiao)])
+                indices_repo.gravar_precos_anp([semana(date(2023, 2, 13), FEVEREIRO[regiao], regiao=regiao)])
+            indices_repo.gravar_precos_anp([semana(date(2022, 1, 10), BASE[regiao], regiao=regiao)])
         indices_repo.gravar_indices_mensais(
             [mes_igp(date(2022, 1, 1), "1110.398"), mes_igp(date(2023, 2, 1), "1144.271")]
         )
@@ -47,7 +47,7 @@ def _contrato(*, com_indices=True) -> int:
 
 
 def _delta(regiao: str) -> Decimal:
-    return Decimal(JANEIRO[regiao]) / Decimal(BASE[regiao]) - 1
+    return Decimal(FEVEREIRO[regiao]) / Decimal(BASE[regiao]) - 1
 
 
 async def test_calculo_json(client):

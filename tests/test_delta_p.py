@@ -28,11 +28,11 @@ REGIAO = "Nordeste"
 
 # ANP weekly price (Nordeste) for the week containing the 15th of each month.
 PRECOS_ANP = {
-    date(2021, 12, 1): Decimal("4.02073"),  # base: Data Base − 1 month
-    date(2022, 12, 1): Decimal("3.71611"),
-    date(2023, 1, 1): Decimal("3.28568"),
-    date(2023, 2, 1): Decimal("3.29281"),
-    date(2023, 3, 1): Decimal("3.18603"),
+    date(2022, 1, 1): Decimal("4.02073"),  # base: the Data Base month itself
+    date(2023, 1, 1): Decimal("3.71611"),
+    date(2023, 2, 1): Decimal("3.28568"),
+    date(2023, 3, 1): Decimal("3.29281"),
+    date(2023, 4, 1): Decimal("3.18603"),
 }
 
 IGP_DI = {
@@ -98,27 +98,27 @@ def test_base_e_fixa_nao_mes_anterior():
     of Feb-23 is NOT the ratio between Feb-23 and Jan-23.
     """
     fev = _delta(FAMILIA_CAP, date(2023, 2, 1))
-    mes_a_mes = PRECOS_ANP[date(2023, 1, 1)] / PRECOS_ANP[date(2022, 12, 1)] - 1
+    mes_a_mes = PRECOS_ANP[date(2023, 2, 1)] / PRECOS_ANP[date(2023, 1, 1)] - 1
     assert _arredondado(fev) == "-0.1828"
     assert _arredondado(mes_a_mes) != "-0.1828"
 
 
-def test_deslocamento_de_um_mes_entre_anp_e_igp():
-    """The ANP month lags the measurement; the IGP-DI month does not.
+def test_anp_e_igp_usam_o_proprio_mes():
+    """ANP and IGP-DI are both read in the measurement's own month.
 
-    Removing either month from the source makes the calculation fail, which
-    pins the offset down in both directions.
+    Removing either month from the source makes the calculation fail, and
+    the neighbouring months are not enough to stand in for it.
     """
     mes = date(2023, 2, 1)
 
-    sem_anp_anterior = {k: v for k, v in PRECOS_ANP.items() if k != date(2023, 1, 1)}
+    sem_anp_do_mes = {k: v for k, v in PRECOS_ANP.items() if k != mes}
     with pytest.raises(IndiceIndisponivel):
         delta_p(
             FAMILIA_CAP,
             mes_medicao=mes,
             data_base=DATA_BASE,
             regiao=REGIAO,
-            fonte=FonteFalsa(precos=sem_anp_anterior),
+            fonte=FonteFalsa(precos=sem_anp_do_mes),
         )
 
     sem_igp_do_mes = {k: v for k, v in IGP_DI.items() if k != mes}
@@ -154,7 +154,7 @@ def test_preco_ausente_nao_vira_zero():
 
 def test_preco_zero_nao_divide_por_zero():
     """'***' in the source becomes NULL, but a stored zero must not crash."""
-    precos = PRECOS_ANP | {date(2021, 12, 1): Decimal("0")}
+    precos = PRECOS_ANP | {date(2022, 1, 1): Decimal("0")}
     with pytest.raises(IndiceIndisponivel, match="igual a zero"):
         delta_p(
             FAMILIA_CAP,

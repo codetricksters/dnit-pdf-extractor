@@ -207,13 +207,15 @@ async def test_delta_p_ponta_a_ponta_pelo_banco():
     database — this is what proves the weekly→monthly rule feeds ΔP correctly."""
     _semear_anp()
     _semear_igp()
+    # Preço-base: a semana que contém o dia 15 do próprio mês da Data Base.
+    indices_repo.gravar_precos_anp([semana(date(2022, 1, 10), "4.02073")])
     fonte = indices_repo.FonteBanco()
     kwargs = dict(data_base=date(2022, 1, 1), regiao="Nordeste", fonte=fonte)
 
-    cap = delta_p(FAMILIA_CAP, mes_medicao=date(2023, 2, 1), **kwargs)
-    emul = delta_p(FAMILIA_EMULSOES, mes_medicao=date(2023, 2, 1), **kwargs)
+    cap = delta_p(FAMILIA_CAP, mes_medicao=date(2023, 1, 1), **kwargs)
+    emul = delta_p(FAMILIA_EMULSOES, mes_medicao=date(2023, 1, 1), **kwargs)
     assert str(cap.quantize(Decimal("0.0001"))) == "-0.1828"
-    assert str(emul.quantize(Decimal("0.0001"))) == "-0.1295"
+    assert str(emul.quantize(Decimal("0.0001"))) == "-0.1296"
 
 
 async def test_cobertura_relata_o_que_existe():
